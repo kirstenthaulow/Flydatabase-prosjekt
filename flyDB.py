@@ -606,7 +606,8 @@ conn.close()
 
 
 
-
+cursor.execute(""""INSERT INTO Mellomlanding(flyruteNr, flyplassId)
+			   VALUES ('SK888', 'BGO' , '10:00' , '11:10'), ('SK888', 'SVG', '11:40', '12:10'))""")
 
 
 
