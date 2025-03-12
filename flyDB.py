@@ -1,51 +1,46 @@
 import sqlite3
-conn = sqlite3.connect('example.sqlite')
+conn = sqlite3.connect('fly.db')
 print("Connection successful")
 
 cursor = conn.cursor()
 
 #Dropping tables
-cursor.execute("DROP TABLE Flyplass")
-cursor.execute("DROP TABLE Flyprodusent")
-cursor.execute("DROP TABLE Fly")
-cursor.execute("DROP TABLE Flytype")
-cursor.execute("DROP TABLE Flyrute")
-cursor.execute("DROP TABLE Flyvning")
-cursor.execute("DROP TABLE FlyProdusent_nasjonalitet")
-cursor.execute("DROP TABLE Mellomlanding")
-cursor.execute("DROP TABLE Bagasje")
-cursor.execute("DROP TABLE Billettkjop")
-cursor.execute("DROP TABLE Kunde")
-cursor.execute("DROP TABLE Delreise")
-cursor.execute("DROP TABLE Billettpriser")
-cursor.execute("DROP TABLE Setekonfigurasjon")
-cursor.execute("DROP TABLE Nodutgang")
-cursor.execute("DROP TABLE Sete")
+# cursor.execute("DROP TABLE Flyplass")
+# cursor.execute("DROP TABLE Flyprodusent")
+# cursor.execute("DROP TABLE Fly")
+# cursor.execute("DROP TABLE Flytype")
+# cursor.execute("DROP TABLE Flyrute")
+# cursor.execute("DROP TABLE Flyvning")
+# cursor.execute("DROP TABLE FlyProdusent_nasjonalitet")
+# cursor.execute("DROP TABLE Mellomlanding")
+# cursor.execute("DROP TABLE Bagasje")
+# cursor.execute("DROP TABLE Billettkjop")
+# cursor.execute("DROP TABLE Kunde")
+# cursor.execute("DROP TABLE Delreise")
+# cursor.execute("DROP TABLE Billettpriser")
+# cursor.execute("DROP TABLE Setekonfigurasjon")
+# cursor.execute("DROP TABLE Nodutgang")
+# cursor.execute("DROP TABLE Sete")
 
 #Create tables
 cursor.execute("""
 CREATE TABLE IF NOT EXISTS Flyplass (
-               flyplassId CHAR(3) PRIMARY KEY,
-               navn VARCHAR(50) NOT NULL PRIMARY KEY,
-               ON UPDATE CASCADE
-               ON DELETE RESTRICT
+               flyplassId CHAR(3),
+               navn VARCHAR(50) NOT NULL,
+               PRIMARY KEY(flyplassId, navn)
 )""")
 
 cursor.execute("""
 CREATE TABLE IF NOT EXISTS Flyselskap (
                flyselskapId CHAR(3) PRIMARY KEY,
-               navn VARCHAR(40) NOT NULL,
-               ON UPDATE CASCADE
-               ON DELETE RESTRICT
+               navn VARCHAR(40) NOT NULL
 )""")
 
 cursor.execute("""
-CREATE TABLE IF NOT EXISTS Flyprodusent (
+               CREATE TABLE IF NOT EXISTS Flyprodusent (
                navn VARCHAR(40) PRIMARY KEY,
-               stiftelsesAar INTEGER,
-               ON UPDATE CASCADE
-               ON DELETE RESTRICT
-""")
+               stiftelsesAar INTEGER
+)""")
 
 cursor.execute("""
 CREATE TABLE IF NOT EXISTS Flyprodusent_nasjonalitet (
