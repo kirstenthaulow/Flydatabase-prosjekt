@@ -225,7 +225,7 @@ CREATE TABLE IF NOT EXISTS Sete (
 	constraint Sete_pk primary key (lopeNr, radNr, bokstav)
 )""")
 
-
+conn.close()
 
 
 
