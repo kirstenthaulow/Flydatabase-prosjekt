@@ -9,6 +9,7 @@ cursor.execute("DROP TABLE IF EXISTS Flyplass")
 cursor.execute("DROP TABLE IF EXISTS Flyprodusent")
 cursor.execute("DROP TABLE IF EXISTS Fly")
 cursor.execute("DROP TABLE IF EXISTS Flytype")
+cursor.execute("DROP TABLE IF EXISTS Flyselskap")
 cursor.execute("DROP TABLE IF EXISTS Flyrute")
 cursor.execute("DROP TABLE IF EXISTS Flyvning")
 cursor.execute("DROP TABLE IF EXISTS FlyProdusent_nasjonalitet")
@@ -284,7 +285,7 @@ cursor.execute("""INSERT INTO Setekonfigurasjon (setekonfigurasjonsId, antallRad
                VALUES (111,31,'F'), (222,30,'F'), (333,10,'D')""")
 
 cursor.execute("""INSERT INTO Nodutgang (setekonfigurasjonsId, nodutgangrad)
-               VALUES (1,13), (2,11), (2,12), (3,5)""")
+               VALUES (111,13), (222,11), (222,12), (333,5)""")
 
-
+conn.commit()
 conn.close()
