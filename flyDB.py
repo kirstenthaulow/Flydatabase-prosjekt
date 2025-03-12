@@ -220,6 +220,20 @@ CREATE TABLE IF NOT EXISTS Sete (
 	constraint Sete_pk primary key (lopeNr, radNr, bokstav)
 )""")
 
+cursor.execute("""INSERT INTO Flyplass(flyplassId, navn)
+               VALUES 
+               ('BOO', 'Bodø Lufthavn'),
+               ('BGO', 'Bergen Lufthavn, Flesland'),
+               ('OSL', 'Oslo Lufthavn Gardermoen'),
+               ('SVG', 'Stavanger Lufthavn, Sola'),
+               ('TRD', 'Trondheim Lufthavn, Værnes')""")
+
+cursor.execute("""INSERT INTO Flyselskap(flyselskapId, navn)
+			   VALUES 
+			   ('SK', 'SAS'),
+			   ('DY', 'Norwegian'),
+			   ('WF', 'Widerøe')""")
+
 conn.close()
 
 
