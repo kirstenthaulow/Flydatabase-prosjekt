@@ -234,6 +234,14 @@ cursor.execute("""INSERT INTO Flyselskap(flyselskapId, navn)
 			   ('DY', 'Norwegian'),
 			   ('WF', 'Widerøe')""")
 
+cursor.execute("""INSERT INTO Flyrute(flyruteNr, ukedagskode, oppstartsdato, sluttdato, startflyplass, sluttflyplass, avgangstid, ankomsttid, flytype, flyselskap)
+			   VALUES
+				(WF1311, 12345, NULL, NULL, "TRD", "BOO", "15:15", "16:20", "Dash-8 100", "Videroe"),
+			   	(WF1302, 12345, NULL, NULL, "BOO", "TRD", "07:35", "08:40", "Dash-8 100", "Videroe"),
+			   	(DY753, 1234567, NULL, NULL, "TRD", "OSL", "10:20", "11:15", "Boeing 737 800", "Norwegian"),
+			   (SK332, 1234567, NULL, NULL, "OSL", "TRD", "08:00", "09:05", "Airbus a320neo", "SAS"),
+			   (SK888, 12345, NULL, NULL, "TRD", "SVG", "10:00", "12:10", "Airbus a320neo", "SAS")""")
+
 conn.close()
 
 
