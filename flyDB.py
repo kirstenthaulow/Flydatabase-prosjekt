@@ -1,0 +1,231 @@
+import sqlite3
+conn = sqlite3.connect('example.sqlite')
+print("Connection successful")
+
+cursor = conn.cursor()
+
+#Dropping tables
+cursor.execute("DROP TABLE Flyplass")
+cursor.execute("DROP TABLE Flyprodusent")
+cursor.execute("DROP TABLE Fly")
+cursor.execute("DROP TABLE Flytype")
+cursor.execute("DROP TABLE Flyrute")
+cursor.execute("DROP TABLE Flyvning")
+cursor.execute("DROP TABLE FlyProdusent_nasjonalitet")
+cursor.execute("DROP TABLE Mellomlanding")
+cursor.execute("DROP TABLE Bagasje")
+cursor.execute("DROP TABLE Billettkjop")
+cursor.execute("DROP TABLE Kunde")
+cursor.execute("DROP TABLE Delreise")
+cursor.execute("DROP TABLE Billettpriser")
+cursor.execute("DROP TABLE Setekonfigurasjon")
+cursor.execute("DROP TABLE Nodutgang")
+cursor.execute("DROP TABLE Sete")
+
+#Create tables
+cursor.execute("""
+CREATE TABLE IF NOT EXISTS Flyplass (
+               flyplassId CHAR(3) PRIMARY KEY,
+               navn VARCHAR(50) NOT NULL PRIMARY KEY,
+               ON UPDATE CASCADE
+               ON DELETE RESTRICT
+)""")
+
+cursor.execute("""
+CREATE TABLE IF NOT EXISTS Flyselskap (
+               flyselskapId CHAR(3) PRIMARY KEY,
+               navn VARCHAR(40) NOT NULL,
+               ON UPDATE CASCADE
+               ON DELETE RESTRICT
+)""")
+
+cursor.execute("""
+CREATE TABLE IF NOT EXISTS Flyprodusent (
+               navn VARCHAR(40) PRIMARY KEY,
+               stiftelsesAar INTEGER,
+               ON UPDATE CASCADE
+               ON DELETE RESTRICT
+""")
+
+cursor.execute("""
+CREATE TABLE IF NOT EXISTS Flyprodusent_nasjonalitet (
+               navn VARCHAR(40),
+               nasjonalitet VARCHAR(30) NOT NULL,
+               PRIMARY KEY(navn, nasjonalitet),
+               FOREIGN KEY(navn) REFERENCES Flyprodusent(navn)
+               ON UPDATE CASCADE
+               ON DELETE RESTRICT
+)""")
+
+cursor.execute("""
+CREATE TABLE IF NOT EXISTS Flytype (
+	navn		varchar(40) not null,
+	forsteProdAar	integer not null,
+	sisteProdAar	integer,
+	seteKonfigurasjon integer not null,
+	produsent 	varchar(40) not null,
+	constraint Flytype_pk primary key (navn),
+	constraint Flytype_fk1 foreign key (seteKonfigurasjon) references Setekonfigurasjon(setekonfigurasjonId)
+		ON UPDATE CASCADE
+        ON DELETE RESTRICT,
+	constraint Flytype_fk2 foreign key (produsent) references Flyprodusent(navn)
+		ON UPDATE CASCADE
+        ON DELETE RESTRICT
+)""")
+
+
+cursor.execute("""
+CREATE TABLE IF NOT EXISTS Fly (
+	registreringsNr	char(6),
+	serieNr		integer not null,
+	navn		varchar(40) not null,
+	forsteDriftsAar integer not null,
+	flyselskap	char(2),
+	flytype		varchar(40) not null,
+	constraint Fly_pk primary key (registreringsNr),
+	constraint Fly_fk1 foreign key (flytype) references Flytype(navn)
+		ON UPDATE CASCADE
+        ON DELETE RESTRICT,
+	constraint Fly_fk2 foreign key (flyselskap) references Flyselskap(flyselskapId)
+		ON UPDATE CASCADE
+        ON DELETE RESTRICT
+)""")
+
+cursor.execute("""
+CREATE TABLE IF NOT EXISTS Flyrute (
+	flyruteNr	varchar(10) not null,
+	ukedagskode	integer not null,
+	oppstartsdato	text not null,
+	sluttdato	text,
+	startflyplass	char(3),
+	sluttflyplass	char(3),
+	avgangstid	text,
+	ankomsttid	text,
+	flytype		varchar(40) not null,
+	flyselskap	char(2),
+	constraint Flyrute_pk primary key (flyruteNr),
+	constraint Flyrute_fk1 foreign key (flytype) references Flytype(navn)
+		on update cascade
+		on delete restrict,
+	constraint Flyrute_fk2 foreign key (flyselskap) references Flyselskap(flyselskapId)
+		on update cascade
+		on delete restrict,
+	constraint Flyrute_fk3 foreign key (startflyplass) references Flyplass(flyplassId)
+		on update cascade
+		on delete restrict,
+	constraint Flyrute_fk4 foreign key (sluttflyplass) references Flyplass(flyplassId)
+		on update cascade
+		on delete restrict
+)""")
+
+cursor.execute("""
+CREATE TABLE IF NOT EXISTS Flyvning (
+	lopeNr		integer not null,
+	flyrute 	integer not null,
+	flyvningStatus		varchar(20),
+	avgangsTid	varchar(40),
+	ankomstTid	varchar(40),
+	fly		integer not null,
+	constraint Flyvning_pk primary key (lopeNr, flyrute),
+	constraint Flyvning_fk1 foreign key (fly) references Fly(registreringsNr)
+		on update cascade
+		on delete restrict,
+	constraint Flyvning_fk2 foreign key (flyrute) references Flyrute(flyruteNr)
+		on update cascade
+		on delete restrict
+)""")
+
+cursor.execute("""
+CREATE TABLE IF NOT EXISTS Bagasje (
+	registreringsNr		integer not null,
+	vekt			integer not null,
+	innleveringstidspunkt	integer,
+	delreise		integer not null,
+	constraint Bagasje_pk primary key (registreringsNr),
+	constraint Bagasje_fk1 foreign key (delreise) references Delreise(referanseNr)
+		on update cascade
+		on delete restrict
+)""")
+
+cursor.execute("""
+CREATE TABLE IF NOT EXISTS Billettkjop (
+	referanseNr	integer not null,
+	kundeNr		integer not null,
+	totalpris	integer,
+	constraint Billettkjop_pk primary key (referanseNr),
+	constraint Billettkjop_fk1 foreign key (kundeNr) references Kunde(kundeNr)
+		on update cascade
+		on delete restrict
+)""")
+
+
+cursor.execute("""
+CREATE TABLE IF NOT EXISTS Kunde (
+	kundeNr		integer not null,
+	navn		varchar(50),
+	telefonNr	varchar(15),
+	epost		varchar(40),
+	nasjonalitet	varchar(30),
+	fordelsprogram	varchar(20),
+	constraint Kunde_pk primary key (kundeNr)
+)""")
+
+
+cursor.execute("""
+CREATE TABLE IF NOT EXISTS Delreise (
+	delreiseId	integer not null,
+	referanseNr	integer not null,
+	lopeNr		integer not null,
+	kategori	varchar(20) not null,
+	innsjekkingsTid	varchar(30),
+	constraint Delreise_pk primary key (delreiseId),
+	constraint Delreise_fk1 foreign key (referanseNr) references Billettkjop(referanseNr)
+		on update cascade
+		on delete restrict,
+	constraint Delreise_fk1 foreign key (lopeNr) references Flyvning(lopeNr)
+		on update cascade
+		on delete restrict
+)""")
+
+cursor.execute("""
+CREATE TABLE IF NOT EXISTS Billettpriser (
+	lopeNr		integer not null,
+	kategori	varchar(20) not null,
+	pris		integer not null,
+	constraint Billettpriser_pk primary key (lopeNr, kategori)
+	constraint Billettpriser_fk1 foreign key (lopeNr) references Flyvning(lopeNr)
+		on update cascade
+		on delete restrict
+)""")
+
+cursor.execute("""
+CREATE TABLE IF NOT EXISTS Setekonfigurasjon (
+	setekonfigurasjonsId	integer not null,
+	antallRader		integer not null,
+	tilBokstav		char(1),
+	constraint Setekonfigurasjon_pk primary key (setekonfigurasjonsId)
+)""")
+
+cursor.execute("""
+CREATE TABLE IF NOT EXISTS Nodutgang (
+	setekonfigurasjonsId	integer not null,
+	nodutgangrad		integer not null,
+	constraint Nodutgang_pk primary key (setekonfigurasjonsId, nodutgangrad),
+	constraint Nodutgang_fk1 foreign key (setekonfigurasjonsId) references Setekonfigurasjon(setekonfigurasjonsId)
+		on update cascade
+		on delete restrict
+)""")
+
+cursor.execute("""
+CREATE TABLE IF NOT EXISTS Sete (
+	lopeNr		integer not null,
+	radNr		integer not null,
+	bokstav 	char(1),
+	seteStatus	varchar(15) not null,
+	constraint Sete_pk primary key (lopeNr, radNr, bokstav)
+)""")
+
+
+
+
+
