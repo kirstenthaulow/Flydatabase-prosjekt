@@ -68,12 +68,12 @@ CREATE TABLE IF NOT EXISTS Flytype (
         ON DELETE RESTRICT
 )""")
 
-
+#Fjernet not null fra navn
 cursor.execute("""
 CREATE TABLE IF NOT EXISTS Fly (
 	registreringsNr	char(6),
 	serieNr		integer not null,
-	navn		varchar(40) not null,
+	navn		varchar(40), 
 	forsteDriftsAar integer not null,
 	flyselskap	char(2),
 	flytype		varchar(40) not null,
@@ -233,6 +233,30 @@ cursor.execute("""INSERT INTO Flyselskap(flyselskapId, navn)
 			   ('SK', 'SAS'),
 			   ('DY', 'Norwegian'),
 			   ('WF', 'Widerøe')""")
+
+cursor.execute("""INSERT INTO Fly(registreringsNr, serieNr, navn, forsteDriftsAar, flyselskap, flytype)
+			   VALUES 
+			   ('LN-ENU', 42069, NULL, 2015, 'DY', 'Boeing 737 800'),
+			   ('LN-ENR', 42093, 'Jan Bålsrud', 2018, 'DY', 'Boeing 737 800'),
+			   ('LN-NIQ', 39403, 'Max Manus', 2011, 'DY', 'Boeing 737 800'),
+			   ('LN-ENS', 42281, NULL, 2017, 'DY', 'Boeing 737 800'),
+               
+			   ('SE-RUB', 9518, 'Birger Viking', 2020, 'SK', 'Airbus a320neo'),
+               ('SE-DIR', 11421, 'Nora Viking', 2023, 'SK', 'Airbus a320neo'),
+               ('SE-RUP', 12066, 'Ragnhild Viking', 2024, 'SK', 'Airbus a320neo'),
+               ('SE-RZE', 12166, 'Ebbe Viking', 2024, 'SK', 'Airbus a320neo'),
+               
+               ('LN-WIH', 383, 'Oslo', 1994, 'WF', 'Dash-8 100'),
+               ('LN-WIA', 359, 'Nordland', 1993, 'WF', 'Dash-8 100'),
+               ('LN-WIL', 298, 'Narvik', 1995, 'WF', 'Dash-8 100')""")
+
+cursor.execute("""INSERT INTO Flyrute(flyruteNr, ukedagskode, oppstartsdato, sluttdato, startflyplass, sluttflyplass, avgangstid, ankomsttid, flytype, flyselskap)
+			   VALUES
+				(WF1311, 12345, NULL, NULL, "TRD", "BOO", "15:15", "16:20", "Dash-8 100", "Videroe"),
+			   	(WF1302, 12345, NULL, NULL, "BOO", "TRD", "07:35", "08:40", "Dash-8 100", "Videroe"),
+			   	(DY753, 1234567, NULL, NULL, "TRD", "OSL", "10:20", "11:15", "Boeing 737 800", "Norwegian"),
+			   (SK332, 1234567, NULL, NULL, "OSL", "TRD", "08:00", "09:05", "Airbus a320neo", "SAS"),
+			   (SK888, 12345, NULL, NULL, "TRD", "SVG", "10:00", "12:10", "Airbus a320neo", "SAS")""")
 
 conn.close()
 
