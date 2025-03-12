@@ -86,11 +86,12 @@ CREATE TABLE IF NOT EXISTS Fly (
         ON DELETE RESTRICT
 )""")
 
+#Change oppstartdato to nullable
 cursor.execute("""
 CREATE TABLE IF NOT EXISTS Flyrute (
 	flyruteNr	varchar(10) not null,
 	ukedagskode	integer not null,
-	oppstartsdato	text not null,
+	oppstartsdato	text,
 	sluttdato	text,
 	startflyplass	char(3),
 	sluttflyplass	char(3),
@@ -109,6 +110,21 @@ CREATE TABLE IF NOT EXISTS Flyrute (
 		on update cascade
 		on delete restrict,
 	constraint Flyrute_fk4 foreign key (sluttflyplass) references Flyplass(flyplassId)
+		on update cascade
+		on delete restrict
+)""")
+
+cursor.execute("""
+CREATE TABLE IF NOT EXISTS Mellomlanding (
+	flyrute		integer not null,
+	flyplass	char(3),
+	ankomstTid	varchar(30),
+	avgangsTid	varchar(30),
+	constraint Mellomlanding_pk primary key (flyrute, flyplass),
+	constraint Mellomlanding_fk1 foreign key (flyrute) references Flyrute(flyruteNr)
+		on update cascade
+		on delete restrict,
+	constraint Mellomlanding_fk2 foreign key (flyplass) references Flyplass(flyplassId)
 		on update cascade
 		on delete restrict
 )""")
@@ -252,23 +268,23 @@ cursor.execute("""INSERT INTO Fly(registreringsNr, serieNr, navn, forsteDriftsAa
 
 cursor.execute("""INSERT INTO Flyrute(flyruteNr, ukedagskode, oppstartsdato, sluttdato, startflyplass, sluttflyplass, avgangstid, ankomsttid, flytype, flyselskap)
 			   VALUES
-				(WF1311, 12345, NULL, NULL, "TRD", "BOO", "15:15", "16:20", "Dash-8 100", "Videroe"),
-			   	(WF1302, 12345, NULL, NULL, "BOO", "TRD", "07:35", "08:40", "Dash-8 100", "Videroe"),
-			   	(DY753, 1234567, NULL, NULL, "TRD", "OSL", "10:20", "11:15", "Boeing 737 800", "Norwegian"),
-			   (SK332, 1234567, NULL, NULL, "OSL", "TRD", "08:00", "09:05", "Airbus a320neo", "SAS"),
-			   (SK888, 12345, NULL, NULL, "TRD", "SVG", "10:00", "12:10", "Airbus a320neo", "SAS")""")
+				('WF1311', 12345, NULL, NULL, "TRD", "BOO", "15:15", "16:20", "Dash-8 100", "WF"),
+			   	('WF1302', 12345, NULL, NULL, "BOO", "TRD", "07:35", "08:40", "Dash-8 100", "WF"),
+			   	('DY753', 1234567, NULL, NULL, "TRD", "OSL", "10:20", "11:15", "Boeing 737 800", "DY"),
+			   ('SK332', 1234567, NULL, NULL, "OSL", "TRD", "08:00", "09:05", "Airbus a320neo", "SK"),
+			   ('SK888', 12345, NULL, NULL, "TRD", "SVG", "10:00", "12:10", "Airbus a320neo", "SK")""")
 
-cursor.execute(""""INSERT INTO Mellomlanding(flyruteNr, flyplassId)
-			   VALUES ('SK888', 'BGO' , '10:00' , '11:10'), ('SK888', 'SVG', '11:40', '12:10'))""")
+cursor.execute("""INSERT INTO Mellomlanding(flyrute, flyplass, ankomstTid, avgangsTid)
+			   VALUES ('SK888', 'BGO', '11.10', '11:40')""")
 
-cursor.execute(""""INSERT INTO Flytype (navn, forsteProdAar, sisteProdAar, seteKonfigurasjon, produsent) 
+cursor.execute("""INSERT INTO Flytype (navn, forsteProdAar, sisteProdAar, seteKonfigurasjon, produsent) 
                VALUES ('Boeing 737 800', 1997, 2020, 1, 'Boeing') , ('Airbus a320neo', 2016, NULL, 2, 'Airbus Group'), ('Dash-8 100', 1984, 2005, 3, 'De Havilland Canada')""")
                
-cursor.execute(""""INSERT INTO Setekonfigurasjon (setekonfigurasjonId, antallRader, tilBokstav)
+cursor.execute("""INSERT INTO Setekonfigurasjon (setekonfigurasjonsId, antallRader, tilBokstav)
                VALUES (111,31,'F'), (222,30,'F'), (333,10,'D')""")
 
-cursor.execute(""""INSERT INTO Nodutgang (setekonfigurasjonId, nodutgangrad)
-               VALUES (1,13), (2,11), (2,11), (3,5)""")
+cursor.execute("""INSERT INTO Nodutgang (setekonfigurasjonsId, nodutgangrad)
+               VALUES (1,13), (2,11), (2,12), (3,5)""")
 
 
 conn.close()
