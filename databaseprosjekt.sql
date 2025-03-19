@@ -111,8 +111,9 @@ CREATE TABLE IF NOT EXISTS Mellomlanding (
 
 CREATE TABLE IF NOT EXISTS Flyvning (
 	lopeNr		integer not null,
-	flyrute 	integer not null,
+	flyrute 	varchar(10) not null,
 	flyvningStatus		varchar(20),
+	dato		varchar(10),
 	avgangsTid	varchar(40),
 	ankomstTid	varchar(40),
 	fly		char(6) not null,
@@ -130,7 +131,7 @@ CREATE TABLE IF NOT EXISTS Bagasje (
 	innleveringstidspunkt	integer,
 	delreise		integer not null,
 	constraint Bagasje_pk primary key (registreringsNr),
-	constraint Bagasje_fk1 foreign key (delreise) references Delreise(referanseNr)
+	constraint Bagasje_fk1 foreign key (delreise) references Delreise(delreiseId)
 		on update cascade
 		on delete restrict );		
 
@@ -167,11 +168,13 @@ CREATE TABLE IF NOT EXISTS Delreise (
 		on delete restrict );
 
 CREATE TABLE IF NOT EXISTS Billettpriser (
-	lopeNr		integer not null,
+	flyrute		varchar(10) not null,
+	startflyplass char(3) not null,
+	sluttflyplass char(3),
 	kategori	varchar(20) not null,
 	pris		integer not null,
-	constraint Billettpriser_pk primary key (lopeNr, kategori)
-	constraint Billettpriser_fk1 foreign key (lopeNr) references Flyvning(lopeNr)
+	constraint Billettpriser_pk primary key (flyrute, startflyplass, sluttflyplass, kategori),
+	constraint Billettpriser_fk1 foreign key (flyrute) references Flyrute(flyruteNr)
 		on update cascade
 		on delete restrict );
 
@@ -251,3 +254,39 @@ INSERT INTO Setekonfigurasjon (setekonfigurasjonsId, antallRader, tilBokstav)
 
 INSERT INTO Nodutgang (setekonfigurasjonsId, nodutgangrad)
                VALUES (111,13), (222,11), (222,12), (333,5);
+
+INSERT INTO Billettpriser(flyrute, startflyplass, sluttflyplass, kategori, pris)
+			VALUES ('WF1311', 'TRD', 'BOO', 'premium', 2018),
+			('WF1311', 'TRD', 'BOO', 'økonomi', 899),
+			('WF1311', 'TRD', 'BOO', 'budsjett', 599),
+
+			('WF1302', 'BOO', 'TRD', 'premium', 2018),
+			('WF1302', 'BOO', 'TRD', 'økonomi', 899),
+			('WF1302', 'BOO', 'TRD', 'budsjett', 599),
+
+			('DY753', 'TRD', 'OSL', 'premium', 1500),
+			('DY753', 'TRD', 'OSL', 'økonomi', 1000),
+			('DY753', 'TRD', 'OSL', 'budsjett', 500),
+
+			('SK332', 'OSL', 'TRD', 'premium', 1500),
+			('SK332', 'OSL', 'TRD', 'økonomi', 1000),
+			('SK332', 'OSL', 'TRD', 'budsjett', 500),
+
+			('SK888', 'TRD', 'BGO', 'premium', 2000),
+			('SK888', 'TRD', 'BGO', 'økonomi', 1500),
+			('SK888', 'TRD', 'BGO', 'budsjett', 800),
+
+			('SK888', 'BGO', 'SVG', 'premium', 1000),
+			('SK888', 'BGO', 'SVG', 'økonomi', 700),
+			('SK888', 'BGO', 'SVG', 'budsjett', 350),
+
+			('SK888', 'TRD', 'SVG', 'premium', 2200),
+			('SK888', 'TRD', 'SVG', 'økonomi', 1700),
+			('SK888', 'TRD', 'SVG', 'budsjett', 1000);
+
+INSERT INTO Flyvning(lopeNr, flyrute, flyvningStatus, dato, avgangsTid, ankomstTid, fly)
+				VALUES (1, 'WF1302', 'Planned', '01.04.2025', '07:35', '08:40', 'LN-WIH'),
+				(2, 'DY753', 'Planned', '01.04.2025', '10:20', '11:15', 'LN-ENU'),
+				(3, 'SK888', 'Planned', '01.04.2025', '10:00', '11:10', 'SE-RUB'),
+				(4, 'SK888', 'Planned', '01.04.2025', '11:40', '12:10', 'SE-RUB'),
+				(5, 'SK888', 'Planned', '01.04.2025', '10:00', '12:10', 'SE-RUB');

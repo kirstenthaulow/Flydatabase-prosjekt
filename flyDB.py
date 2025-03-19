@@ -135,6 +135,7 @@ CREATE TABLE IF NOT EXISTS Flyvning (
 	lopeNr		integer not null,
 	flyrute 	integer not null,
 	flyvningStatus		varchar(20),
+    dato		varchar(10),
 	avgangsTid	varchar(40),
 	ankomstTid	varchar(40),
 	fly		integer not null,
