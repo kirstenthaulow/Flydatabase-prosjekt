@@ -6,3 +6,7 @@ Eksempeldata/Spørringer du kan teste brukstilfellene med:
 SELECT Flyselskap.navn AS Flyselskapnavn, Flytype.navn AS Flytypenavn, count(Flytype.navn) AS "Antall fly" FROM Fly INNER JOIN Flytype ON Fly.flytype = Flytype.navn INNER JOIN Flyselskap ON Flyselskap.flyselskapId = Fly.flyselskap GROUP BY Flyselskap.navn, Flytype.navn;
 
 #Brukstilfelle 7
+
+
+#Brukstilfelle 8
+Kjør scriptet Finne_ledige_seter. Bruk for eksempel WF1302 som flyrutenummer og 01.04.2025 som dato.

@@ -1,5 +1,6 @@
 import sqlite3
 
+
 conn = sqlite3.connect("fly.db")
 cursor = conn.cursor()
 
@@ -12,14 +13,27 @@ print("FlyruteNr | Dager | Fra | Til | Avgang | Ankomst ")
 for i in Flyruter:
     print(i)
 
-flyruteNr = input("Skriv inn flyrute nummer på flyvningen du vil se de ledige setene til:")
+flyruteNr = input("Skriv inn flyrutenummer på flyvningen du vil se de ledige setene til:")
+dato = input("Skriv inn dato på reisen:")
 
-cursor.execute(f"SELECT lopeNr FROM Flyvning WHERE flyrute = '{flyruteNr}'")
+
+cursor.execute(f"SELECT lopeNr FROM Flyvning WHERE flyrute = '{flyruteNr}' AND dato = '{dato}'")
+
 lopeNr = cursor.fetchall()
 
-cursor.execute(f"SELECT radNr, bokstav, seteStatus FROM Sete WHERE LopeNr = {lopeNr} ")
+if lopeNr == []:
+    print("Denne flyvningen finnes ikke")
+    quit()
+
+lopeNr = lopeNr[0][0]
+
+cursor.execute(f"SELECT radNr, bokstav, seteStatus FROM Sete WHERE LopeNr = {lopeNr} AND seteStatus = 'Ledig' ")
 seter = cursor.fetchall()
 
-print(seter)
+print("Ledige seter på den flyvningen er:")
+
+for i in seter:
+    sete = str(i[0])+i[1]
+    print(sete)
 
 conn.close()

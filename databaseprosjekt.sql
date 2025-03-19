@@ -246,14 +246,13 @@ INSERT INTO Flytype (navn, forsteProdAar, sisteProdAar, seteKonfigurasjon, produ
 			   ('Airbus a320neo', 2016, NULL, 2, 'Airbus Group'),
 			   ('Dash-8 100', 1984, 2005, 3, 'De Havilland Canada');
 
-
 INSERT INTO Setekonfigurasjon (setekonfigurasjonsId, antallRader, tilBokstav)
-               VALUES (111,31,'F'),
-			   (222,30,'F'),
-			   (333,10,'D');
+               VALUES (1,31,'F'),
+			   (2,30,'F'),
+			   (3,10,'D');
 
 INSERT INTO Nodutgang (setekonfigurasjonsId, nodutgangrad)
-               VALUES (111,13), (222,11), (222,12), (333,5);
+               VALUES (1,13), (2,11), (2,12), (3,5);
 
 INSERT INTO Billettpriser(flyrute, startflyplass, sluttflyplass, kategori, pris)
 			VALUES ('WF1311', 'TRD', 'BOO', 'premium', 2018),
@@ -290,5 +289,47 @@ INSERT INTO Flyvning(lopeNr, flyrute, flyvningStatus, dato, avgangsTid, ankomstT
 				(3, 'SK888', 'Planned', '01.04.2025', '10:00', '11:10', 'SE-RUB'),
 				(4, 'SK888', 'Planned', '01.04.2025', '11:40', '12:10', 'SE-RUB'),
 				(5, 'SK888', 'Planned', '01.04.2025', '10:00', '12:10', 'SE-RUB');
+
+INSERT INTO Sete(lopeNr, radNr, bokstav, seteStatus) VALUES
+			(1, 1, 'A', 'Ledig'),
+			(1, 1, 'B', 'Ledig'),
+			(1, 1, 'C', 'Ledig'),
+			(1, 1, 'D', 'Ledig'),
+			(1, 2, 'A', 'Ledig'),
+			(1, 2, 'B', 'Ledig'),
+			(1, 2, 'C', 'Ledig'),
+			(1, 2, 'D', 'Ledig'),
+			(1, 3, 'A', 'Ledig'),
+			(1, 3, 'B', 'Ledig'),
+			(1, 3, 'C', 'Ledig'),
+			(1, 3, 'D', 'Ledig'),
+			(1, 4, 'A', 'Ledig'),
+			(1, 4, 'B', 'Ledig'),
+			(1, 4, 'C', 'Ledig'),
+			(1, 4, 'D', 'Ledig'),
+			(1, 5, 'A', 'Opptatt'),
+			(1, 5, 'B', 'Opptatt'),
+			(1, 5, 'C', 'Opptatt'),
+			(1, 5, 'D', 'Opptatt'),
+			(1, 6, 'A', 'Ledig'),
+			(1, 6, 'B', 'Ledig'),
+			(1, 6, 'C', 'Ledig'),
+			(1, 6, 'D', 'Ledig'),
+			(1, 7, 'A', 'Ledig'),
+			(1, 7, 'B', 'Ledig'),
+			(1, 7, 'C', 'Ledig'),
+			(1, 7, 'D', 'Ledig'),
+			(1, 8, 'A', 'Ledig'),
+			(1, 8, 'B', 'Ledig'),
+			(1, 8, 'C', 'Ledig'),
+			(1, 8, 'D', 'Ledig'),
+			(1, 9, 'A', 'Ledig'),
+			(1, 9, 'B', 'Ledig'),
+			(1, 9, 'C', 'Ledig'),
+			(1, 9, 'D', 'Ledig'),
+			(1, 10, 'A', 'Ledig'),
+			(1, 10, 'B', 'Ledig'),
+			(1, 10, 'C', 'Ledig'),
+			(1, 10, 'D', 'Ledig')
 
 
