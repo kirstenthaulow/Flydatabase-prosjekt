@@ -290,3 +290,5 @@ INSERT INTO Flyvning(lopeNr, flyrute, flyvningStatus, dato, avgangsTid, ankomstT
 				(3, 'SK888', 'Planned', '01.04.2025', '10:00', '11:10', 'SE-RUB'),
 				(4, 'SK888', 'Planned', '01.04.2025', '11:40', '12:10', 'SE-RUB'),
 				(5, 'SK888', 'Planned', '01.04.2025', '10:00', '12:10', 'SE-RUB');
+
+
