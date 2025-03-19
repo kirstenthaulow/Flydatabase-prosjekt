@@ -195,3 +195,59 @@ CREATE TABLE IF NOT EXISTS Sete (
 	bokstav 	char(1),
 	seteStatus	varchar(15) not null,
 	constraint Sete_pk primary key (lopeNr, radNr, bokstav) );
+
+
+INSERT INTO Flyplass(flyplassId, navn)
+               VALUES 
+               ('BOO', 'Bodø Lufthavn'),
+               ('BGO', 'Bergen Lufthavn, Flesland'),
+               ('OSL', 'Oslo Lufthavn Gardermoen'),
+               ('SVG', 'Stavanger Lufthavn, Sola'),
+               ('TRD', 'Trondheim Lufthavn, Værnes');
+
+INSERT INTO Flyselskap(flyselskapId, navn)
+			   VALUES 
+			   ('SK', 'SAS'),
+			   ('DY', 'Norwegian'),
+			   ('WF', 'Widerøe');
+
+INSERT INTO Fly(registreringsNr, serieNr, navn, forsteDriftsAar, flyselskap, flytype)
+			   VALUES 
+			   ('LN-ENU', 42069, NULL, 2015, 'DY', 'Boeing 737 800'),
+			   ('LN-ENR', 42093, 'Jan Bålsrud', 2018, 'DY', 'Boeing 737 800'),
+			   ('LN-NIQ', 39403, 'Max Manus', 2011, 'DY', 'Boeing 737 800'),
+			   ('LN-ENS', 42281, NULL, 2017, 'DY', 'Boeing 737 800'),
+               
+			   ('SE-RUB', 9518, 'Birger Viking', 2020, 'SK', 'Airbus a320neo'),
+               ('SE-DIR', 11421, 'Nora Viking', 2023, 'SK', 'Airbus a320neo'),
+               ('SE-RUP', 12066, 'Ragnhild Viking', 2024, 'SK', 'Airbus a320neo'),
+               ('SE-RZE', 12166, 'Ebbe Viking', 2024, 'SK', 'Airbus a320neo'),
+               
+               ('LN-WIH', 383, 'Oslo', 1994, 'WF', 'Dash-8 100'),
+               ('LN-WIA', 359, 'Nordland', 1993, 'WF', 'Dash-8 100'),
+               ('LN-WIL', 298, 'Narvik', 1995, 'WF', 'Dash-8 100');
+
+INSERT INTO Flyrute(flyruteNr, ukedagskode, oppstartsdato, sluttdato, startflyplass, sluttflyplass, avgangstid, ankomsttid, flytype, flyselskap)
+			   VALUES
+				('WF1311', 12345, NULL, NULL, "TRD", "BOO", "15:15", "16:20", "Dash-8 100", "WF"),
+			   	('WF1302', 12345, NULL, NULL, "BOO", "TRD", "07:35", "08:40", "Dash-8 100", "WF"),
+			   	('DY753', 1234567, NULL, NULL, "TRD", "OSL", "10:20", "11:15", "Boeing 737 800", "DY"),
+			   ('SK332', 1234567, NULL, NULL, "OSL", "TRD", "08:00", "09:05", "Airbus a320neo", "SK"),
+			   ('SK888', 12345, NULL, NULL, "TRD", "SVG", "10:00", "12:10", "Airbus a320neo", "SK");
+
+INSERT INTO Mellomlanding(flyrute, flyplass, ankomstTid, avgangsTid)
+			   VALUES ('SK888', 'BGO', '11.10', '11:40');
+
+INSERT INTO Flytype (navn, forsteProdAar, sisteProdAar, seteKonfigurasjon, produsent) 
+               VALUES ('Boeing 737 800', 1997, 2020, 1, 'Boeing'), 
+			   ('Airbus a320neo', 2016, NULL, 2, 'Airbus Group'),
+			   ('Dash-8 100', 1984, 2005, 3, 'De Havilland Canada');
+
+
+INSERT INTO Setekonfigurasjon (setekonfigurasjonsId, antallRader, tilBokstav)
+               VALUES (111,31,'F'),
+			   (222,30,'F'),
+			   (333,10,'D');
+
+INSERT INTO Nodutgang (setekonfigurasjonsId, nodutgangrad)
+               VALUES (111,13), (222,11), (222,12), (333,5);
