@@ -59,7 +59,7 @@ CREATE TABLE IF NOT EXISTS Flytype (
 CREATE TABLE IF NOT EXISTS Fly (
 	registreringsNr	char(6),
 	serieNr		integer not null,
-	navn		varchar(40) not null,
+	navn		varchar(40),
 	forsteDriftsAar integer not null,
 	flyselskap	char(2),
 	flytype		varchar(40) not null,
@@ -74,7 +74,7 @@ CREATE TABLE IF NOT EXISTS Fly (
 CREATE TABLE IF NOT EXISTS Flyrute (
 	flyruteNr	varchar(10) not null,
 	ukedagskode	integer not null,
-	oppstartsdato	text not null,
+	oppstartsdato	text,
 	sluttdato	text,
 	startflyplass	char(3),
 	sluttflyplass	char(3),
@@ -97,7 +97,7 @@ CREATE TABLE IF NOT EXISTS Flyrute (
 		on delete restrict );
 
 CREATE TABLE IF NOT EXISTS Mellomlanding (
-	flyrute		integer not null,
+	flyrute		varchar(10) not null,
 	flyplass	char(3),
 	ankomstTid	varchar(30),
 	avgangsTid	varchar(30),
@@ -115,7 +115,7 @@ CREATE TABLE IF NOT EXISTS Flyvning (
 	flyvningStatus		varchar(20),
 	avgangsTid	varchar(40),
 	ankomstTid	varchar(40),
-	fly		integer not null,
+	fly		char(6) not null,
 	constraint Flyvning_pk primary key (lopeNr, flyrute),
 	constraint Flyvning_fk1 foreign key (fly) references Fly(registreringsNr)
 		on update cascade
@@ -162,7 +162,7 @@ CREATE TABLE IF NOT EXISTS Delreise (
 	constraint Delreise_fk1 foreign key (referanseNr) references Billettkjop(referanseNr)
 		on update cascade
 		on delete restrict,
-	constraint Delreise_fk1 foreign key (lopeNr) references Flyvning(lopeNr)
+	constraint Delreise_fk2 foreign key (lopeNr) references Flyvning(lopeNr)
 		on update cascade
 		on delete restrict );
 

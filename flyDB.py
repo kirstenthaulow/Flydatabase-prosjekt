@@ -117,7 +117,7 @@ CREATE TABLE IF NOT EXISTS Flyrute (
 
 cursor.execute("""
 CREATE TABLE IF NOT EXISTS Mellomlanding (
-	flyrute		integer not null,
+	flyrute		varchar(10) not null,
 	flyplass	char(3),
 	ankomstTid	varchar(30),
 	avgangsTid	varchar(30),
