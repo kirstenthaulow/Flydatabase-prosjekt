@@ -197,7 +197,8 @@ CREATE TABLE IF NOT EXISTS Sete (
 	radNr		integer not null,
 	bokstav 	char(1),
 	seteStatus	varchar(15) not null,
-	constraint Sete_pk primary key (lopeNr, radNr, bokstav) );
+	constraint Sete_pk primary key (lopeNr, radNr, bokstav) 
+	constraint lopeNr_fk1 foreign key (lopeNr) references Flyvning(lopeNr));
 
 
 INSERT INTO Flyplass(flyplassId, navn)
@@ -232,11 +233,11 @@ INSERT INTO Fly(registreringsNr, serieNr, navn, forsteDriftsAar, flyselskap, fly
 
 INSERT INTO Flyrute(flyruteNr, ukedagskode, oppstartsdato, sluttdato, startflyplass, sluttflyplass, avgangstid, ankomsttid, flytype, flyselskap)
 			   VALUES
-				('WF1311', 12345, NULL, NULL, "TRD", "BOO", "15:15", "16:20", "Dash-8 100", "WF"),
-			   	('WF1302', 12345, NULL, NULL, "BOO", "TRD", "07:35", "08:40", "Dash-8 100", "WF"),
-			   	('DY753', 1234567, NULL, NULL, "TRD", "OSL", "10:20", "11:15", "Boeing 737 800", "DY"),
-			   ('SK332', 1234567, NULL, NULL, "OSL", "TRD", "08:00", "09:05", "Airbus a320neo", "SK"),
-			   ('SK888', 12345, NULL, NULL, "TRD", "SVG", "10:00", "12:10", "Airbus a320neo", "SK");
+				('WF1311', 12345, NULL, NULL, 'TRD', 'BOO', '15:15', '16:20', 'Dash-8 100', 'WF'),
+			   	('WF1302', 12345, NULL, NULL, 'BOO', 'TRD', '07:35', '08:40', 'Dash-8 100', 'WF'),
+			   	('DY753', 1234567, NULL, NULL, 'TRD', 'OSL', '10:20', '11:15', 'Boeing 737 800', 'DY'),
+			   ('SK332', 1234567, NULL, NULL, 'OSL', 'TRD', '08:00', '09:05', 'Airbus a320neo', 'SK'),
+			   ('SK888', 12345, NULL, NULL, 'TRD', 'SVG', '10:00', '12:10', 'Airbus a320neo', 'SK');
 
 INSERT INTO Mellomlanding(flyrute, flyplass, ankomstTid, avgangsTid)
 			   VALUES ('SK888', 'BGO', '11.10', '11:40');
