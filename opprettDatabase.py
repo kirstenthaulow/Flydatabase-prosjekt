@@ -4,9 +4,9 @@ conn = sqlite3.connect("fly.db")
 cursor = conn.cursor()
 
 with open("databaseprosjekt.sql", "r", encoding="utf-8") as f:
-    sqlScript = f.read()
+    script = f.read()
 
-cursor.executescript(sqlScript)
+cursor.executescript(script)
 
 conn.commit()
 conn.close()

@@ -18,22 +18,28 @@ dato = input("Skriv inn dato på reisen:")
 
 
 cursor.execute(f"SELECT lopeNr FROM Flyvning WHERE flyrute = '{flyruteNr}' AND dato = '{dato}'")
-
 lopeNr = cursor.fetchall()
 
 if lopeNr == []:
     print("Denne flyvningen finnes ikke")
     quit()
 
-lopeNr = lopeNr[0][0]
-
-cursor.execute(f"SELECT radNr, bokstav, seteStatus FROM Sete WHERE LopeNr = {lopeNr} AND seteStatus = 'Ledig' ")
-seter = cursor.fetchall()
-
 print("Ledige seter på den flyvningen er:")
 
-for i in seter:
-    sete = str(i[0])+i[1]
-    print(sete)
+index = 0
+
+for flight in lopeNr:
+
+    nr = lopeNr[index][0]
+    cursor.execute(f"SELECT radNr, bokstav, seteStatus FROM Sete WHERE lopeNr = {nr} AND seteStatus = 'Ledig' ")
+    seter = cursor.fetchall()
+
+    print(f"På flyvning nr.{index+1}:")
+
+    for i in seter:
+        sete = str(i[0])+i[1]
+        print(sete)
+    
+    index += 1
 
 conn.close()

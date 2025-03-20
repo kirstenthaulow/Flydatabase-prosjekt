@@ -9,4 +9,4 @@ SELECT Flyselskap.navn AS Flyselskapnavn, Flytype.navn AS Flytypenavn, count(Fly
 
 
 #Brukstilfelle 8
-Kjør scriptet Finne_ledige_seter. Bruk for eksempel WF1302 som flyrutenummer og 01.04.2025 som dato.
+Kjør scriptet Finne_ledige_seter. Bruk for eksempel WF1302 som flyrutenummer og 01.04.2025 som dato. Eller flyrutenummer SK888 og dato 01.04.2025 for å se ledige seter på en flyvning med flere delflyvninger.
