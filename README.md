@@ -5,7 +5,13 @@ Alle tabellene vil bli opprettet i fly.db og fylt ut med den oppgitte informasjo
 Eksempeldata/Spørringer du kan teste brukstilfellene med: 
 
 ## Brukstilfelle 5
+I terminalen, åpne databasen med "sqlite3 fly.db". Så bruk spørringen:
 SELECT Flyselskap.navn AS Flyselskapnavn, Flytype.navn AS Flytypenavn, count(Flytype.navn) AS "Antall fly" FROM Fly INNER JOIN Flytype ON Fly.flytype = Flytype.navn INNER JOIN Flyselskap ON Flyselskap.flyselskapId = Fly.flyselskap GROUP BY Flyselskap.navn, Flytype.navn;
+
+Da skal dette resultatet komme:
+Norwegian|Boeing 737 800|4
+SAS|Airbus a320neo|4
+Widerøe|Dash-8 100|3
 
 ## Brukstilfelle 6
 **Kjør filen oppgave6.py**
