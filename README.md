@@ -1,5 +1,5 @@
 ## Filforklaring
-- databaseprosjekt.sql er sql-filen som lager databasen og har inserts fra brukstilfelle 1-4
+- databaseprosjekt.sql er sql-filen som lager tabellene i databasen og har inserts fra brukstilfelle 1-4
 - flyDB.py er python-kildekode med sql
 - fly.db er den tomme databasefilen
 - opprettDatabase.py kjøres for å sette inn tabeller og verdier fra databaseprosjekt.sql i fly.db
