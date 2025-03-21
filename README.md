@@ -12,7 +12,7 @@ SELECT Flyselskap.navn AS Flyselskapnavn, Flytype.navn AS Flytypenavn, count(Fly
 
 - Skriv inn en flyplasskode.
     - Gyldige verdier for flyplass er: OSL, SVG, TRD, BOO, BGO.
-- Deretter skriv inn en ukedag. 
+- Deretter skriv inn en ukedag. F.eks "mandag".
 - Skriv enten "avgang" eller "ankomst", avhengig av hva du vil se.
 
 ### Antagelser for oppgaven:
