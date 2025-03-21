@@ -1,21 +1,20 @@
-DROP TABLE Flyplass;
-DROP TABLE Flyselskap;
-DROP TABLE Flyprodusent;
-DROP TABLE FlyProdusent_nasjonalitet;
-DROP TABLE Flytype;
-DROP TABLE Fly;
-DROP TABLE Flyrute;
-DROP TABLE Mellomlanding;
-DROP TABLE Flyvning;
-DROP TABLE Bagasje;
-DROP TABLE Billettkjop;
-DROP TABLE Kunde;
-DROP TABLE Delreise;
-DROP TABLE Billettpriser;
-DROP TABLE Setekonfigurasjon;
-DROP TABLE Nodutgang;
-DROP TABLE Sete;
-
+DROP TABLE IF EXISTS Flyplass;
+DROP TABLE IF EXISTS Flyselskap;
+DROP TABLE IF EXISTS Flyprodusent;
+DROP TABLE IF EXISTS FlyProdusent_nasjonalitet;
+DROP TABLE IF EXISTS Flytype;
+DROP TABLE IF EXISTS Fly;
+DROP TABLE IF EXISTS Flyrute;
+DROP TABLE IF EXISTS Mellomlanding;
+DROP TABLE IF EXISTS Flyvning;
+DROP TABLE IF EXISTS Bagasje;
+DROP TABLE IF EXISTS Billettkjop;
+DROP TABLE IF EXISTS Kunde;
+DROP TABLE IF EXISTS Delreise;
+DROP TABLE IF EXISTS Billettpriser;
+DROP TABLE IF EXISTS Setekonfigurasjon;
+DROP TABLE IF EXISTS Nodutgang;
+DROP TABLE IF EXISTS Sete;
 
 CREATE TABLE IF NOT EXISTS Flyplass (
 	flyPlassId	char(3),
@@ -213,7 +212,7 @@ INSERT INTO Flyplass(flyplassId, navn)
                VALUES 
                ('BOO', 'Bodø Lufthavn'),
                ('BGO', 'Bergen Lufthavn, Flesland'),
-               ('OSL', 'Oslo Lufthavn Gardermoen'),
+               ('OSL', 'Oslo Lufthavn, Gardermoen'),
                ('SVG', 'Stavanger Lufthavn, Sola'),
                ('TRD', 'Trondheim Lufthavn, Værnes');
 
