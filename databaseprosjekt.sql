@@ -139,8 +139,16 @@ CREATE TABLE IF NOT EXISTS Billettkjop (
 	referanseNr	integer not null,
 	kundeNr		integer not null,
 	totalpris	integer,
+	seteRad 	integer,
+	seteBokstav	char(1),
 	constraint Billettkjop_pk primary key (referanseNr),
 	constraint Billettkjop_fk1 foreign key (kundeNr) references Kunde(kundeNr)
+		on update cascade
+		on delete restrict,
+	constraint Billettkjop_fk2 foreign key (seteRad) references Sete(radNr)
+		on update cascade
+		on delete restrict
+	constraint Billettkjop_fk3 foreign key (seteBokstav) references Sete(bokstav)
 		on update cascade
 		on delete restrict );
 
