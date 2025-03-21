@@ -1,3 +1,13 @@
+## Filforklaring
+- databaseprosjekt.sql er sql-filen som lager databasen og har inserts fra brukstilfelle 1-4
+- flyDB.py er python-kildekode med sql
+- fly.db er den tomme databasefilen
+- opprettDatabase.py kjøres for å sette inn tabeller og verdier fra databaseprosjekt.sql i fly.db
+- oppgave6.py er et script for brukstilfelle 6
+- oppgave 7.sql er sql for brukstilfelle 7
+- Finne_ledige_seter.py er et script for brukstilfelle 8
+
+
 ## Brukstilfelle 1-4
 
 Alle tabellene vil bli opprettet i fly.db og fylt ut med den oppgitte informasjonen samt brukstilfellene ved å kjøre "opprettDatabase.py". 
