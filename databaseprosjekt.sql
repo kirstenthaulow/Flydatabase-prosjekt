@@ -146,7 +146,7 @@ CREATE TABLE IF NOT EXISTS Billettkjop (
 		on delete restrict,
 	constraint Billettkjop_fk2 foreign key (seteRad) references Sete(radNr)
 		on update cascade
-		on delete restrict
+		on delete restrict,
 	constraint Billettkjop_fk3 foreign key (seteBokstav) references Sete(bokstav)
 		on update cascade
 		on delete restrict );

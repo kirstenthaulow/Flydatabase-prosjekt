@@ -165,8 +165,16 @@ CREATE TABLE IF NOT EXISTS Billettkjop (
 	referanseNr	integer not null,
 	kundeNr		integer not null,
 	totalpris	integer,
+    seteRad 	integer,
+	seteBokstav	char(1),
 	constraint Billettkjop_pk primary key (referanseNr),
 	constraint Billettkjop_fk1 foreign key (kundeNr) references Kunde(kundeNr)
+		on update cascade
+		on delete restrict,
+	constraint Billettkjop_fk2 foreign key (seteRad) references Sete(radNr)
+		on update cascade
+		on delete restrict,
+	constraint Billettkjop_fk3 foreign key (seteBokstav) references Sete(bokstav)
 		on update cascade
 		on delete restrict
 )""")
@@ -202,11 +210,13 @@ CREATE TABLE IF NOT EXISTS Delreise (
 
 cursor.execute("""
 CREATE TABLE IF NOT EXISTS Billettpriser (
-	lopeNr		integer not null,
+	flyrute		varchar(10) not null,
+	startflyplass char(3) not null,
+	sluttflyplass char(3),
 	kategori	varchar(20) not null,
 	pris		integer not null,
-	constraint Billettpriser_pk primary key (lopeNr, kategori)
-	constraint Billettpriser_fk1 foreign key (lopeNr) references Flyvning(lopeNr)
+	constraint Billettpriser_pk primary key (flyrute, startflyplass, sluttflyplass, kategori),
+	constraint Billettpriser_fk1 foreign key (flyrute) references Flyrute(flyruteNr)
 		on update cascade
 		on delete restrict
 )""")

@@ -44,7 +44,6 @@ Tolker oppgaven som at dersom man skriver «avgang», skal man få opp rutenumme
 
 Og at man kun skal løse oppgaven basert på dataene som er oppgitt i prosjektet. Altså med maksimum 1 mellomlanding.
 
-
 ## Brukstilfelle 7
 Kjør kommando:
 sqlite3 fly.db < oppgave7.sql i terminalen. Resultatene skal nå vises i databasefilen.
