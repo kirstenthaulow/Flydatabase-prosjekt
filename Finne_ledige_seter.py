@@ -14,7 +14,7 @@ for i in Flyruter:
     print(i)
 
 flyruteNr = input("Skriv inn flyrutenummer på flyvningen du vil se de ledige setene til:")
-dato = input("Skriv inn dato på reisen:")
+dato = input("Skriv inn dato på reisen (yyyy-mm-dd): ")
 
 
 cursor.execute(f"SELECT lopeNr FROM Flyvning WHERE flyrute = '{flyruteNr}' AND dato = '{dato}'")
