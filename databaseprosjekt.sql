@@ -74,8 +74,8 @@ CREATE TABLE IF NOT EXISTS Fly (
 CREATE TABLE IF NOT EXISTS Flyrute (
 	flyruteNr	varchar(10) not null,
 	ukedagskode	integer not null,
-	oppstartsdato	text,
-	sluttdato	text,
+	oppstartsdato	char(10),
+	sluttdato	char(10),
 	startflyplass	char(3),
 	sluttflyplass	char(3),
 	avgangstid	text,
@@ -113,7 +113,7 @@ CREATE TABLE IF NOT EXISTS Flyvning (
 	lopeNr		integer not null,
 	flyrute 	varchar(10) not null,
 	flyvningStatus		varchar(20),
-	dato		varchar(10),
+	dato		char(10),
 	avgangsTid	varchar(40),
 	ankomstTid	varchar(40),
 	fly		char(6) not null,
@@ -285,11 +285,11 @@ INSERT INTO Billettpriser(flyrute, startflyplass, sluttflyplass, kategori, pris)
 			('SK888', 'TRD', 'SVG', 'budsjett', 1000);
 
 INSERT INTO Flyvning(lopeNr, flyrute, flyvningStatus, dato, avgangsTid, ankomstTid, fly)
-				VALUES (1, 'WF1302', 'Planned', '01.04.2025', '07:35', '08:40', 'LN-WIH'),
-				(2, 'DY753', 'Planned', '01.04.2025', '10:20', '11:15', 'LN-ENU'),
-				(3, 'SK888', 'Planned', '01.04.2025', '10:00', '11:10', 'SE-RUB'),
-				(4, 'SK888', 'Planned', '01.04.2025', '11:40', '12:10', 'SE-RUB'),
-				(5, 'SK888', 'Planned', '01.04.2025', '10:00', '12:10', 'SE-RUB');
+				VALUES (1, 'WF1302', 'Planned', '2025-04-01', '07:35', '08:40', 'LN-WIH'),
+				(2, 'DY753', 'Planned', '2025-04-01', '10:20', '11:15', 'LN-ENU'),
+				(3, 'SK888', 'Planned', '2025-04-01', '10:00', '11:10', 'SE-RUB'),
+				(4, 'SK888', 'Planned', '2025-04-01', '11:40', '12:10', 'SE-RUB'),
+				(5, 'SK888', 'Planned', '2025-04-01', '10:00', '12:10', 'SE-RUB');
 
 INSERT INTO Sete(lopeNr, radNr, bokstav, seteStatus) 
 			VALUES
