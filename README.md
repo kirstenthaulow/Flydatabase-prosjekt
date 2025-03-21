@@ -14,7 +14,8 @@ SAS|Airbus a320neo|4
 Widerøe|Dash-8 100|3
 
 ## Brukstilfelle 6
-**Kjør filen oppgave6.py**
+
+Kjør filen "oppgave6.py"
 
 - Skriv inn en flyplasskode.
     - Gyldige verdier for flyplass er: OSL, SVG, TRD, BOO, BGO.
